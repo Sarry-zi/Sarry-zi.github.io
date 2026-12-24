@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技能与证据 · 沈宇希</title>
+<meta name="description" content="沈宇希的真实技能与可核对证据：C 语言、计算机视觉自学计划、Transformer 笔记、微积分实测大模型与前端实践。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html">沈宇希<span class="brand__meta">软件工程 · AI 大模型方向</span></a>
+    <nav aria-label="主导航">
+      <ul class="nav">
+        <li><a href="index.html">关于我</a></li>
+        <li><a href="learning.html">学习记录</a></li>
+        <li><a href="skills.html" aria-current="page">技能与证据</a></li>
+        <li><a href="projects.html">项目</a></li>
+        <li><a href="contact.html">联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="sheet">
+
+    <aside class="rail" aria-label="页面信息">
+      <dl>
+        <dt>证据类型</dt>
+        <dd>真实代码片段、核验记录、可运行演示</dd>
+        <dt>原则</dt>
+        <dd>只写已经做过或在推进的事，未测项如实标明</dd>
+        <dt>最近更新</dt>
+        <dd><time datetime="2026-12-24">2026 年 12 月 24 日</time></dd>
+      </dl>
+      <ul class="rail__links">
+        <li><a href="#csys">C 语言基础</a></li>
+        <li><a href="#cv">计算机视觉基础</a></li>
+        <li><a href="#py-model">论文阅读与笔记</a></li>
+        <li><a href="#calc-ai">AI+微积分实测</a></li>
+        <li><a href="#frontend">HTML / CSS / JS</a></li>
+        <li><a href="#git">Git 基础</a></li>
+      </ul>
+    </aside>
+
+    <div class="column">
+
+      <div class="page-head">
+        <h1>技能与证据</h1>
+        <p class="lede">
+          尽量少用笼统的「熟练」「精通」。每项下面只放当前能核对的材料：实际写过的 C 代码、
+          正在执行的自学计划、论文原文参数整理、课程小论文里的实测数值，以及本站正在跑的前端演示。
+        </p>
+      </div>
+
+      <!-- ================= 1. C 语言基础 ================= -->
+      <section class="skill" id="csys" aria-labelledby="h-csys">
+        <div class="skill__head">
+          <h3 id="h-csys">C 语言基础</h3>
+          <span class="skill__level">课程与练习 · 递归 / 结构体 / 指针</span>
+        </div>
+        <p>
+          能独立编写递归、结构体和指针相关程序，写复合指针表达式时会把「保留副作用」和「每题重置状态」拆开跑一遍核对。
+        </p>
+        <div class="evidence">
+          <span class="evidence__label">证据 · 实际代码片段（递归逆序输出.c）</span>
+          <pre><code>#include &lt;stdio.h&gt;
+
+static void reverse_line(void)
+{
+    int c = getchar();
+
+    if (c == '\n' || c == EOF) {   /* 读到行尾或输入结束，递归到底 */
+        return;
+    }
+
+    reverse_line();                /* 先处理剩下的字符 */
+    putchar(c);                    /* 回溯时输出，顺序自然反了 */
+}</code></pre>
+          <p class="caption">
+            另有 <code class="inline">ptr_c.c</code> 练习结构体与指针数组表达式（<code class="inline">++*s.a</code>、
+            <code class="inline">ps-&gt;pa[1]++</code>、<code class="inline">++*++ps-&gt;pa</code> 等），配合 <code class="inline">reset()</code> 与
+            <code class="inline">dump()</code> 输出每步状态变化。详见<a href="learning.html">学习记录</a>。
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 2. 计算机视觉基础 ================= -->
+      <section class="skill" id="cv" aria-labelledby="h-cv">
+        <div class="skill__head">
+          <h3 id="h-cv">计算机视觉基础</h3>
+          <span class="skill__level">今年寒假开始 · 13 周自学计划（模块结果待补）</span>
+        </div>
+        <p>
+          按软件学院夏孟涵老师课题组自学指南，今年寒假开始推进，范围覆盖两册共九个模块：
+          《图像处理基础—自学与实践》（图像表示与 Gamma、颜色空间、直方图处理、高斯与双边滤波、Canny/SIFT 特征、几何变换）
+          和《最优化算法与立体视觉重建—自学与实践》（图像拼接与线性最小二乘、张正友相机标定、立体视觉与点云重建）。
+        </p>
+        <div class="evidence">
+          <span class="evidence__label">证据 · 学习约束与验收方式</span>
+          <table>
+            <caption>13 周计划（今年寒假开始）的核心要求与当前状态</caption>
+            <thead>
+              <tr>
+                <th scope="col">阶段 / 模块</th>
+                <th scope="col">实现约束</th>
+                <th scope="col">验收方式</th>
+                <th scope="col">当前进度</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>模块 1–6（图像处理基础）</td>
+                <td>除 OpenCV 图像读写外，其余代码手写</td>
+                <td>小图灰度先验 + 参数对比图 + 现场演示</td>
+                <td>计划已制定，实测图待补</td>
+              </tr>
+              <tr>
+                <td>模块 7–9（最优化与立体视觉）</td>
+                <td>允许 OpenCV/NumPy 做读写、矩阵运算、角点检测和匹配</td>
+                <td>重投影误差 / 点云结果 + 白板推导</td>
+                <td>待推进（预计第 10–13 周）</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="caption">
+            每月按要求提交一份单页 PDF 进度汇报；具体代码与对比图随模块完成后陆续补入本页。
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 3. Transformer / 大模型论文阅读与笔记 ================= -->
+      <section class="skill" id="py-model" aria-labelledby="h-pymodel">
+        <div class="skill__head">
+          <h3 id="h-pymodel">Transformer / 大模型论文阅读与笔记</h3>
+          <span class="skill__level">入门整理 · 题录核验与结构笔记</span>
+        </div>
+        <p>
+          能按问题脉络整理论文阅读路线（九层结构，区分题录/摘要级核验与正文精读），也能对照原论文页码拆分模型结构、记录公式含义并列出常见混淆点。
+        </p>
+        <div class="evidence">
+          <span class="evidence__label">证据 · 第 3 节模型架构笔记中的原文参数速查</span>
+          <table>
+            <caption>摘自 <em>Attention Is All You Need</em>（NeurIPS 2017）第 3 节学习笔记</caption>
+            <thead>
+              <tr>
+                <th scope="col">符号</th>
+                <th scope="col">取值</th>
+                <th scope="col">含义</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>N</td>
+                <td class="num">6</td>
+                <td>编码器、解码器各自堆叠层数</td>
+              </tr>
+              <tr>
+                <td>d_model</td>
+                <td class="num">512</td>
+                <td>所有子层与嵌入层的输出维度</td>
+              </tr>
+              <tr>
+                <td>h</td>
+                <td class="num">8</td>
+                <td>多头注意力头数</td>
+              </tr>
+              <tr>
+                <td>d_k = d_v</td>
+                <td class="num">64</td>
+                <td>每个头的 key / value 维度（512 / 8）</td>
+              </tr>
+              <tr>
+                <td>d_ff</td>
+                <td class="num">2048</td>
+                <td>逐位置前馈网络内层维度</td>
+              </tr>
+              <tr>
+                <td>P_drop</td>
+                <td class="num">0.1</td>
+                <td>残差、嵌入与位置编码后的 dropout</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="caption">
+            笔记配套思维导图与 5 道自测题，区分「原文结论」和自己补充的「推论」。完整路线覆盖 Bahdanau 2014 至 DeepSeek-R1（2025）。
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 4. AI+微积分实测大模型 ================= -->
+      <section class="skill" id="calc-ai" aria-labelledby="h-calcai">
+        <div class="skill__head">
+          <h3 id="h-calcai">AI+微积分：大模型回答实测与数值核验</h3>
+          <span class="skill__level">已实践 · 课程小论文</span>
+        </div>
+        <p>
+          面对大模型给出的数学和计算机解释，不直接照抄结论：先拆解问题并横向比较不同模型的回答差异，再回教材查定义、写脚本算数值来核验边界。
+        </p>
+        <div class="evidence">
+          <span class="evidence__label">证据 · 《泰勒逼近与浮点精度》脚本核定数据</span>
+          <table>
+            <caption>2026-11-24 定稿小论文中实测核验的数值（脚本计算）</caption>
+            <thead>
+              <tr>
+                <th scope="col">核验项</th>
+                <th scope="col">计算结果</th>
+                <th scope="col">说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>u_float32 / u_float64</td>
+                <td class="num">5.960464e-08 / 1.110223e-16</td>
+                <td>分别为 2<sup>−24</sup> 与 2<sup>−53</sup>，比值 2<sup>29</sup></td>
+              </tr>
+              <tr>
+                <td>sin 1 的 5 次多项式</td>
+                <td class="num">上界 1.389e-03 / 实测 1.957e-04</td>
+                <td>拉格朗日余项上界 1/720 高于实际截断误差</td>
+              </tr>
+              <tr>
+                <td>1e16 + 1.0 == 1e16</td>
+                <td class="num">True</td>
+                <td>math.ulp(1e16) = 2.0，加 1.0 被舍入吞掉</td>
+              </tr>
+              <tr>
+                <td>float32(0.1)</td>
+                <td class="num">0.10000000149011612</td>
+                <td>相对十进制 0.1 偏差 1.490e-09</td>
+              </tr>
+              <tr>
+                <td>sin 2（n=1..11）误差平台</td>
+                <td class="num">2.015e-08（float32）</td>
+                <td>float32 从 n=7 起停在平台；n=11 时 float64 为 3.331e-16</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="caption">
+            本次小论文实测两个大模型共 10 次回答，记录了机器 epsilon 口径、余项上界松紧和「遇平取偶」三处真实表述差异。
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 5. HTML / CSS / JS ================= -->
+      <section class="skill" id="frontend" aria-labelledby="h-frontend">
+        <div class="skill__head">
+          <h3 id="h-frontend">HTML / CSS / JavaScript</h3>
+          <span class="skill__level">够用 · 失物招领原型与本站</span>
+        </div>
+        <p>
+          能搭建纯静态多页网站和单文件交互原型，关注基础校验、状态隐藏、XSS 防护（用 <code class="inline">textContent</code>）与移动端适配。
+          在失物招领原型中完成发布、搜索、手机号/邮箱脱敏、详情弹窗、图片压缩（≤500KB）和 <code class="inline">localStorage</code> 存储，
+          在无头 Chromium 跑通 27 项检查。
+        </p>
+
+        <div class="evidence">
+          <span class="evidence__label">证据 · 页面内置可运行演示（js/site.js）</span>
+          <div class="demo">
+            <h4 id="demo-title">softmax 权重计算</h4>
+            <p class="demo__hint" id="demo-desc">
+              输入任意多个数值，按逗号或空格分隔。演示会先减去最大值再取指数，看每个输入占多少权重。
+            </p>
+            <form class="demo__form" id="softmax-form" aria-labelledby="demo-title" aria-describedby="demo-desc">
+              <div class="field field--inline">
+                <label for="softmax-input">输入数值</label>
+                <input type="text" id="softmax-input" name="values" value="2, 1, 0.5" inputmode="decimal">
+              </div>
+              <button type="submit" class="btn">计算</button>
+            </form>
+            <ul class="bars" id="softmax-bars" aria-label="各输入的权重"></ul>
+            <p class="demo__status" id="softmax-status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="caption">
+            这段交互逻辑位于 <code class="inline">js/site.js</code> 的 <code class="inline">initSoftmax</code> 里，
+            与 Transformer 笔记里的缩放点积权重归一化概念相对应。
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 6. Git 基础 ================= -->
+      <section class="skill" id="git" aria-labelledby="h-git">
+        <div class="skill__head">
+          <h3 id="h-git">Git 基础与文档管理</h3>
+          <span class="skill__level">基础使用 · 按模块留存</span>
+        </div>
+        <p>
+          在计算机视觉 13 周自学计划里，按模块建目录（<code class="inline">m01_image_representation/</code> 等），
+          约定每完成一个模块提交一次并写清 commit message，方便调试出错时回退；平时也用 Markdown 维护学习计划、访谈记录和论文笔记。
+          目前暂无公开 GitHub 仓库链接。
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="gaps">
+        <h2 id="gaps">还没动手做的</h2>
+        <p>
+          Python 计划寒假开始系统学习；深度学习训练框架、LoRA 微调、RAG 系统工程、分布式训练和推理部署目前都还没有实际项目经验。
+          眼下先把 C 语言、计算机视觉手写基础和线性代数/微积分底子打牢，再往第二阶段深度学习原理与论文复现走。
+        </p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>纯静态页面，不收集访客信息。</p>
+    <p>最近更新 <span class="mono">2026-12-24</span> · <span class="mono">© <span id="footer-year">2026</span></span></p>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="js/assistant2.js"></script>
+
+  <!-- 华科智能体平台 WebSDK 聊天气泡嵌入代码（平台 WebSDK 嵌入设置生成，2026-12-24） -->
+<script src="https://agent.hust.edu.cn/resources/product/llm/public/sdk/embedLite.js"></script>
+<script>
+  new HiagentWebSDK.WebLiteClient({
+    appKey: "dcmcug1b9rsdh6gffab0",
+    baseUrl: "https://agent.hust.edu.cn",
+    // 智能体对话变量配置
+    variables: {},
+  });
+</script></body>
+</html>

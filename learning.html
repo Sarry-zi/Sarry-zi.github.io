@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习记录 · 沈宇希</title>
+<meta name="description" content="按时间记录沈宇希的学习过程：学了什么、遇到什么问题、怎么处理或准备怎么推进。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html">沈宇希<span class="brand__meta">软件工程 · AI 大模型方向</span></a>
+    <nav aria-label="主导航">
+      <ul class="nav">
+        <li><a href="index.html">关于我</a></li>
+        <li><a href="learning.html" aria-current="page">学习记录</a></li>
+        <li><a href="skills.html">技能与证据</a></li>
+        <li><a href="projects.html">项目</a></li>
+        <li><a href="contact.html">联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="sheet">
+
+    <aside class="rail" aria-label="页面信息">
+      <dl>
+        <dt>记录数</dt>
+        <dd>5 条（1 条寒假开始）</dd>
+        <dt>更新节奏</dt>
+        <dd>按阶段更新，未完成的保留</dd>
+        <dt>最近更新</dt>
+        <dd><time datetime="2026-12-24">2026 年 12 月 24 日</time></dd>
+      </dl>
+      <ul class="rail__links">
+        <li><a href="#records">按时间看</a></li>
+        <li><a href="skills.html">对应的技能证据</a></li>
+      </ul>
+    </aside>
+
+    <div class="column">
+
+      <div class="page-head">
+        <h1>学习记录</h1>
+        <p class="lede">
+          每条记录写清四件事：时间、学了什么、遇到的问题、怎么处理。还在推进的内容留着并标成「进行中」，
+          方便对照下一步计划。
+        </p>
+      </div>
+
+      <section id="records" aria-labelledby="records-title">
+        <h2 id="records-title" class="sr-only">记录列表</h2>
+
+        <!-- 筛选与搜索：按钮的 aria-pressed 表示当前是否选中，脚本会维护 -->
+        <div class="controls">
+          <ul class="chip-group" aria-label="按状态筛选">
+            <li><button type="button" class="chip" data-filter="all" aria-pressed="true">全部</button></li>
+            <li><button type="button" class="chip" data-filter="solved" aria-pressed="false">已解决</button></li>
+            <li><button type="button" class="chip" data-filter="open" aria-pressed="false">进行中</button></li>
+          </ul>
+          <div class="search">
+            <label for="record-search">搜索</label>
+            <input type="search" id="record-search" name="q" placeholder="关键词，如 计算机视觉、指针、Transformer" autocomplete="off">
+          </div>
+        </div>
+        <p class="result-line" id="record-result" role="status" aria-live="polite">共 5 条记录</p>
+
+        <ol class="records" id="record-list">
+
+          <li class="record" data-status="open" data-topics="计算机视觉 图像处理 手写算法 13周计划">
+            <div class="record__when"><time>今年寒假开始</time></div>
+            <div class="record__body">
+              <h3>计算机视觉基础 13 周自学计划（九个模块）</h3>
+              <p class="record__meta">
+                <span class="tag">计算机视觉</span>
+                <span class="status status--open">寒假开始</span>
+              </p>
+              <p>
+                按软件学院夏孟涵老师课题组（生成智能组科研实习生选拔第一阶段）的自学指南，
+                把《图像处理基础—自学与实践》（6 节）和《最优化算法与立体视觉重建—自学与实践》（3 节）
+                排成 13 周计划，从今年寒假开始，预计投入约 190 小时。
+                第一册要求除 OpenCV 图像读写外其余算法手写，第二册允许用 OpenCV/NumPy 做读写、矩阵运算、角点检测和特征匹配；
+                每月交一份单页 PDF 进度汇报，阶段完成后现场演示代码并回答问题。
+              </p>
+              <dl class="record__field">
+                <dt>遇到的问题</dt>
+                <dd>
+                  <ul>
+                    <li>线性代数和概率论刚起步，最小二乘、矩阵求导和 SVD 会在模块 7–9 集中出现。</li>
+                    <li>SIFT 实现包含金字塔、DoG、亚像素定位、方向分配和 128 维描述子五段，代码量超过四百行，一次写完容易卡在调试里。</li>
+                    <li>手写图像处理代码只要索引偏一位，输出就可能异常，调试耗时不好估。</li>
+                  </ul>
+                </dd>
+                <dt>怎么处理</dt>
+                <dd>
+                  第 1 周先把最小二乘解线性方程组单独练一遍，搭配 3Blue1Brown 线性代数和 The Matrix Cookbook 按需查；
+                  把 SIFT 拆到第 6–8 周（模块 5-A/B/C），先跑通简化版再补细节；
+                  每个模块统一按「先 64×64 小图、先灰度、先单通道」的顺序验证正确性，再换真实图片，并按模块做 Git 提交。
+                </dd>
+                <dt>还没解决</dt>
+                <dd>
+                  目前仍在计划初期，后续九个模块的真实运行图、参数对比记录和每月单页 PDF 汇报待随进度补齐。
+                </dd>
+              </dl>
+            </div>
+          </li>
+
+          <li class="record" data-status="solved" data-topics="ai+微积分 大模型 实测 浮点精度 泰勒余项 舍入">
+            <div class="record__when"><time datetime="2026-11">2026.11</time></div>
+            <div class="record__body">
+              <h3>《AI+微积分》小论文：实测两个大模型的 10 次回答</h3>
+              <p class="record__meta">
+                <span class="tag">AI+微积分</span>
+                <span class="status">已解决</span>
+              </p>
+              <p>
+                完成两篇类型 1 课程小论文（《连续、有界与极限的关系》和《泰勒逼近与浮点精度对照辨析》）。
+                在 2026 年 11 月 24 日定稿的《泰勒逼近与浮点精度》中，把微积分里的泰勒公式和 C 语言里
+                <code class="inline">double</code> / <code class="inline">float</code> 精度联系起来，
+                围绕 5 个问题实测两个大模型的共 10 次回答。
+              </p>
+              <dl class="record__field">
+                <dt>遇到的问题</dt>
+                <dd>
+                  <ul>
+                    <li>两个模型结论都对，但细节表述存在三处真实差异：机器 epsilon 的定义口径（<code class="inline">2^-p</code> 与 <code class="inline">2^(1-p)</code>）、第 4 题拉格朗日余项上界的松紧（<code class="inline">1/720</code>、<code class="inline">sin1/720</code>、<code class="inline">1/5040</code>）、第 5 题「遇平取偶」的舍入规则。</li>
+                    <li>需要验证理论误差上界与实际浮点计算误差平台之间的关系，避免只抄模型解释。</li>
+                  </ul>
+                </dd>
+                <dt>怎么处理</dt>
+                <dd>
+                  查阅教材与标准口径，写脚本独立计算核对：确认 <code class="inline">u_float32 = 2^-24</code>、<code class="inline">u_float64 = 2^-53</code>、比值 <code class="inline">2^29</code>；
+                  验证 <code class="inline">1e16 + 1.0 == 1e16</code>、<code class="inline">float32(0.1) = 0.10000000149011612</code>；
+                  跑 <code class="inline">sin 2</code> 的 n=1..11 展开实验，记录 <code class="inline">float32</code> 从 n=7 起停在 <code class="inline">2.015e-08</code> 的误差平台，并据此修改论文表述与图表。
+                </dd>
+              </dl>
+            </div>
+          </li>
+
+          <li class="record" data-status="solved" data-topics="c语言 递归 结构体 指针 表达式">
+            <div class="record__when"><time datetime="2026-11">2026.11</time></div>
+            <div class="record__body">
+              <h3>C 语言练习：递归逆序输出与结构体指针表达式</h3>
+              <p class="record__meta">
+                <span class="tag">C 语言</span>
+                <span class="status">已解决</span>
+              </p>
+              <p>
+                完成递归逆序输出程序（<code class="inline">递归逆序输出.c</code>）和结构体数组指针练习（<code class="inline">ptr_c.c</code>、<code class="inline">ptr_expr.c</code>），
+                巩固递归回溯、运算符优先级、指针偏移和自增副作用。
+              </p>
+              <dl class="record__field">
+                <dt>遇到的问题</dt>
+                <dd>
+                  连续执行 <code class="inline">++*s.a</code>、<code class="inline">ps-&gt;pa[1]++</code>、<code class="inline">++*++ps-&gt;pa</code>、<code class="inline">*(++s.pb)+2</code>、
+                  <code class="inline">ps-&gt;pb[2]++</code> 等复合表达式时，容易混淆「保留前面步骤的副作用」和「每题从初始状态独立计算」两种结果。
+                </dd>
+                <dt>怎么处理</dt>
+                <dd>
+                  写出 <code class="inline">reset()</code> 重置初始数组和指针位置，再写 <code class="inline">dump()</code> 打印每步之后的
+                  <code class="inline">a</code>、<code class="inline">pa</code>、<code class="inline">b</code>、<code class="inline">pb</code> 状态；
+                  程序里分「顺序（保留副作用）」和「每题独立」两组输出逐条对照。递归逆序则靠先调用 <code class="inline">reverse_line()</code>、
+                  回到当前层再 <code class="inline">putchar(c)</code> 利用调用栈倒序输出。
+                </dd>
+              </dl>
+            </div>
+          </li>
+
+          <li class="record" data-status="solved" data-topics="transformer attention 论文阅读 笔记 大模型">
+            <div class="record__when"><time datetime="2026-10">2026.10</time></div>
+            <div class="record__body">
+              <h3>Transformer 经典论文阅读路线与第 3 节架构笔记</h3>
+              <p class="record__meta">
+                <span class="tag">论文阅读</span>
+                <span class="status">已解决</span>
+              </p>
+              <p>
+                2026 年 10 月 30 日检索整理《Transformer 时代经典论文阅读路线》，按前史、原点、预训练、规模化、对齐、提示与推理、
+                效率、视觉与外部知识、当下前沿共九层梳理代表论文（做到题录与摘要级核验）。
+                同时针对 <em>Attention Is All You Need</em> 第 3 节（3.1–3.5）写出文字版笔记和配套思维导图。
+              </p>
+              <dl class="record__field">
+                <dt>遇到的问题</dt>
+                <dd>
+                  刚接触时容易把编码器自注意力、解码器自注意力和交叉注意力混为一谈，也不确定「多头」是不是把总维度放大了，
+                  以及位置编码到底是拼接还是相加。
+                </dd>
+                <dt>怎么处理</dt>
+                <dd>
+                  回原文核对页码与表格，在笔记里做了三张对照表（编码器/解码器结构、三种注意力的 query 与 key/value 来源及可见范围、参数速查），
+                  专门列出 5 条常见混淆点和 5 道自测题（如去掉掩码会发生什么、为何正弦编码可外推），并在每处标注原文页码和「推论」标签，
+                  把原文结论和自己的解读分开。
+                </dd>
+              </dl>
+            </div>
+          </li>
+
+          <li class="record" data-status="solved" data-topics="失物招领 访谈 需求 前端 localstorage xss">
+            <div class="record__when"><time datetime="2026-10">2026.10</time></div>
+            <div class="record__body">
+              <h3>失物招领系统：用户访谈、需求要点与纯前端原型</h3>
+              <p class="record__meta">
+                <span class="tag">项目实践</span>
+                <span class="status">已解决</span>
+              </p>
+              <p>
+                2026 年 10 月 22 日完成需求访谈并整理《访谈记录-需求要点.md》，归纳 7 条痛点、14 项已定设计结论与 6 项待决风险。
+                10 月 27 日完成纯前端单文件原型 <code class="inline">index.html</code>（原生 HTML/CSS/JS，数据存浏览器 <code class="inline">localStorage</code>），
+                并在无头 Chromium 跑通 27 项检查，同时做了一轮代码精简（588 行减至 409 行）。
+              </p>
+              <dl class="record__field">
+                <dt>遇到的问题</dt>
+                <dd>
+                  <ul>
+                    <li>最初设想「认领需猜物品细节」，访谈中被用户以「记错就干着急」驳回。</li>
+                    <li>实测中发现两处真实缺陷：手机号脱敏正则写错导致显示成 <code class="inline">13****34</code>；图片预览框的 <code class="inline">hidden</code> 被 <code class="inline">display:flex</code> 覆盖，未选图时显示破损图标。</li>
+                  </ul>
+                </dd>
+                <dt>怎么处理</dt>
+                <dd>
+                  认领判定改为由拾得人结合照片线索判断；所有用户输入走 <code class="inline">textContent</code> 写入以防 XSS（实测注入脚本不执行）；
+                  图片上传前压缩至 500KB 以内再存入 <code class="inline">localStorage</code>；修复正则与 CSS 隐藏逻辑后重跑 27 项验证全部通过。
+                </dd>
+              </dl>
+            </div>
+          </li>
+
+        </ol>
+
+        <div class="empty" id="record-empty" hidden>
+          <strong>没有符合条件的记录。</strong>
+          <ul>
+            <li>清空搜索框，或者把筛选切回「全部」。</li>
+            <li>也可能确实还没记——那就补一条：时间、学了什么、卡在哪、怎么处理。</li>
+          </ul>
+        </div>
+
+        <p class="section-note" style="margin-top:2rem;">
+          这些记录会随学习进度往后加，早期写过的过程也保留原样。
+        </p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>纯静态页面，不收集访客信息。</p>
+    <p>最近更新 <span class="mono">2026-12-24</span> · <span class="mono">© <span id="footer-year">2026</span></span></p>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="js/assistant2.js"></script>
+
+  <!-- 华科智能体平台 WebSDK 聊天气泡嵌入代码（平台 WebSDK 嵌入设置生成，2026-12-24） -->
+<script src="https://agent.hust.edu.cn/resources/product/llm/public/sdk/embedLite.js"></script>
+<script>
+  new HiagentWebSDK.WebLiteClient({
+    appKey: "dcmcug1b9rsdh6gffab0",
+    baseUrl: "https://agent.hust.edu.cn",
+    // 智能体对话变量配置
+    variables: {},
+  });
+</script></body>
+</html>

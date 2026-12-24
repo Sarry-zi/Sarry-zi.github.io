@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联系方式 · 沈宇希</title>
+<meta name="description" content="沈宇希的公开联系方式（邮箱、不公开手机号）以及一个只在本地校验、不上传任何数据的留言表单。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html">沈宇希<span class="brand__meta">软件工程 · AI 大模型方向</span></a>
+    <nav aria-label="主导航">
+      <ul class="nav">
+        <li><a href="index.html">关于我</a></li>
+        <li><a href="learning.html">学习记录</a></li>
+        <li><a href="skills.html">技能与证据</a></li>
+        <li><a href="projects.html">项目</a></li>
+        <li><a href="contact.html" aria-current="page">联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="sheet">
+
+    <aside class="rail" aria-label="页面信息">
+      <dl>
+        <dt>学校与班级</dt>
+        <dd>华中科技大学软件学院 · 软件大模型2601</dd>
+        <dt>欢迎交流</dt>
+        <dd>课程学习、计算机视觉自学、项目协作</dd>
+        <dt>不放在这里</dt>
+        <dd>手机号、住址</dd>
+      </dl>
+      <ul class="rail__links">
+        <li><a href="#form">写留言</a></li>
+        <li><a href="index.html">回到关于我</a></li>
+      </ul>
+    </aside>
+
+    <div class="column">
+
+      <div class="page-head">
+        <h1>联系方式</h1>
+        <p class="lede">
+          公开页面只留邮箱，不放手机号。有课程讨论、学习交流或合作想法，直接发邮件到下面地址就可以。
+        </p>
+      </div>
+
+      <ul class="contact-lines">
+        <li>
+          <span class="label">邮箱</span>
+          <span class="value">3324608568@qq.com</span>
+          <button type="button" class="btn btn--ghost" id="copy-email" data-email="3324608568@qq.com">复制</button>
+          <span id="copy-status" class="caption" role="status" aria-live="polite"></span>
+        </li>
+        <li>
+          <span class="label">GitHub</span>
+          <span class="value">暂未公开</span>
+        </li>
+        <li>
+          <span class="label">简历</span>
+          <span class="value">暂未上传（见 D 盘实验二压缩包）</span>
+        </li>
+      </ul>
+
+      <!-- 说明：本页面没有后端，表单提交只在浏览器里校验并整理为本地回执。 -->
+      <section class="section" id="form" aria-labelledby="h-form">
+        <h2 id="h-form">写一条留言</h2>
+        <p class="section-note">
+          所有校验都在你的浏览器里完成，内容不会发到任何服务器。必填项标了红色星号。
+        </p>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-name">怎么称呼你 <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-error">
+              <span class="error" id="f-name-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="f-email">邮箱 <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="f-email-hint f-email-error">
+              <p class="form__hint" id="f-email-hint">只用来回复你，不会存进任何数据库。</p>
+              <span class="error" id="f-email-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="f-topic">来意</label>
+              <select id="f-topic" name="topic">
+                <option value="">请选择</option>
+                <option value="research">科研方向咨询</option>
+                <option value="intern">实习或校招</option>
+                <option value="oss">开源协作</option>
+                <option value="other">其他</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="f-message">留言 <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="f-message" name="message" required minlength="10" aria-describedby="f-message-hint f-message-error"></textarea>
+              <p class="form__hint" id="f-message-hint">至少 10 个字：说清你是谁、想聊什么、什么时候方便。</p>
+              <span class="error" id="f-message-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form__actions">
+            <button type="submit" class="btn">生成回执</button>
+            <button type="reset" class="btn btn--ghost">清空</button>
+          </div>
+        </form>
+
+        <div class="notice" id="form-notice" tabindex="-1" aria-live="polite"></div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>纯静态页面，不收集访客信息。</p>
+    <p>最近更新 <span class="mono">2026-12-24</span> · <span class="mono">© <span id="footer-year">2026</span></span></p>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="js/assistant2.js"></script>
+
+  <!-- 华科智能体平台 WebSDK 聊天气泡嵌入代码（平台 WebSDK 嵌入设置生成，2026-12-24） -->
+<script src="https://agent.hust.edu.cn/resources/product/llm/public/sdk/embedLite.js"></script>
+<script>
+  new HiagentWebSDK.WebLiteClient({
+    appKey: "dcmcug1b9rsdh6gffab0",
+    baseUrl: "https://agent.hust.edu.cn",
+    // 智能体对话变量配置
+    variables: {},
+  });
+</script></body>
+</html>
